@@ -119,9 +119,23 @@ for the broader framework UI conventions (shell, icons, typography, theme, notif
   on `ROLE_OFFICER` can still draw a 403 for a town the user is not assigned to; let that
   surface as an error snackbar rather than trying to mirror the server's scoping.
 - **Case status is workflow-owned.** It moves only through
-  `POST /case/{id}/event/{event}`, never through a form field or a record save.
+  `POST /case/{id}/event/{event}`, never through a form field or a record save. Which events
+  are legal comes from `GET /case/{id}/events` — never re-implement the FSM's transition
+  table client side.
 - **Properties are resolver-owned.** The API geocodes and creates them; the app does not.
-  Geocoded fields render read-only.
+  Geocoded fields render read-only, and a new case resolves its property through
+  `POST /property/resolve`.
+- **The `/public/*` pages are unauthenticated.** They set `meta.requiresAuth: false` and
+  `meta.layout: "public"` (a bare shell with no AppBar), and every API call from them passes
+  `authentication: false`. They render only what the API's allowlist projections return —
+  never widen them to fields an authenticated screen shows. There is no snackbar host under
+  that layout, so those pages report errors inline.
+- **Files.** `MyApiService.getDownload()` for anything the user should get as a file;
+  `getObjectUrl()` for images shown inline (revoke on unmount); `postMultipart()` for uploads
+  — not the library's `postForm()`, which drops the multipart boundary.
+- **Town filtering.** `municipality.store.ts` holds the selected municipality (persisted) and
+  exposes `filterQuery` / `nameFor()`. List pages use `<municipality-filter>` and watch
+  `selectedId`, rather than each keeping their own town picker.
 - **Interfaces mirror generated output.** `src/interfaces/api/*.ts` is hand-written from the
   PHP models today; the API can generate the same interfaces
   (`app\cli\local.bat /cli/typescript`). When that output is available, diff and switch to it.

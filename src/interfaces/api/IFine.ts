@@ -13,6 +13,8 @@ export default interface IFine {
   caseId: string
   municipalityId: string
   propertyId: string
+  caseNumber: string
+  propertyAddress: string
   amount: number
   status: string
   issuedAt: string
@@ -25,6 +27,8 @@ export default interface IFine {
       caseId: IMetaField
       municipalityId: IMetaField
       propertyId: IMetaField
+      caseNumber: IMetaField
+      propertyAddress: IMetaField
       amount: IMetaField
       status: IMetaField
       issuedAt: IMetaField

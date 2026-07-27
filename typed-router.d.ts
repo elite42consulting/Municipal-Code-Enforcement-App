@@ -37,6 +37,13 @@ declare module 'vue-router/auto-routes' {
       { path: ParamValue<false> },
       | never
     >,
+    '/audit-log/': RouteRecordInfo<
+      '/audit-log/',
+      '/audit-log',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/auth/[...path]': RouteRecordInfo<
       '/auth/[...path]',
       '/auth/:path(.*)',
@@ -56,6 +63,48 @@ declare module 'vue-router/auto-routes' {
       '/auth/sign-out',
       Record<never, never>,
       Record<never, never>,
+      | never
+    >,
+    '/case/': RouteRecordInfo<
+      '/case/',
+      '/case',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/case/[id]': RouteRecordInfo<
+      '/case/[id]',
+      '/case/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
+    '/complaint/': RouteRecordInfo<
+      '/complaint/',
+      '/complaint',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/complaint/[id]': RouteRecordInfo<
+      '/complaint/[id]',
+      '/complaint/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
+    '/fine/': RouteRecordInfo<
+      '/fine/',
+      '/fine',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/fine/[id]': RouteRecordInfo<
+      '/fine/[id]',
+      '/fine/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
       | never
     >,
     '/municipality/': RouteRecordInfo<
@@ -84,6 +133,27 @@ declare module 'vue-router/auto-routes' {
       '/property/:id',
       { id: ParamValue<true> },
       { id: ParamValue<false> },
+      | never
+    >,
+    '/public/case': RouteRecordInfo<
+      '/public/case',
+      '/public/case',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/public/tip': RouteRecordInfo<
+      '/public/tip',
+      '/public/tip',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/report/monthly': RouteRecordInfo<
+      '/report/monthly',
+      '/report/monthly',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
     '/user/': RouteRecordInfo<
@@ -125,6 +195,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'src/pages/audit-log/index.vue': {
+      routes:
+        | '/audit-log/'
+      views:
+        | never
+    }
     'src/pages/auth/[...path].vue': {
       routes:
         | '/auth/[...path]'
@@ -140,6 +216,42 @@ declare module 'vue-router/auto-routes' {
     'src/pages/auth/sign-out.vue': {
       routes:
         | '/auth/sign-out'
+      views:
+        | never
+    }
+    'src/pages/case/index.vue': {
+      routes:
+        | '/case/'
+      views:
+        | never
+    }
+    'src/pages/case/[id].vue': {
+      routes:
+        | '/case/[id]'
+      views:
+        | never
+    }
+    'src/pages/complaint/index.vue': {
+      routes:
+        | '/complaint/'
+      views:
+        | never
+    }
+    'src/pages/complaint/[id].vue': {
+      routes:
+        | '/complaint/[id]'
+      views:
+        | never
+    }
+    'src/pages/fine/index.vue': {
+      routes:
+        | '/fine/'
+      views:
+        | never
+    }
+    'src/pages/fine/[id].vue': {
+      routes:
+        | '/fine/[id]'
       views:
         | never
     }
@@ -164,6 +276,24 @@ declare module 'vue-router/auto-routes' {
     'src/pages/property/[id].vue': {
       routes:
         | '/property/[id]'
+      views:
+        | never
+    }
+    'src/pages/public/case.vue': {
+      routes:
+        | '/public/case'
+      views:
+        | never
+    }
+    'src/pages/public/tip.vue': {
+      routes:
+        | '/public/tip'
+      views:
+        | never
+    }
+    'src/pages/report/monthly.vue': {
+      routes:
+        | '/report/monthly'
       views:
         | never
     }

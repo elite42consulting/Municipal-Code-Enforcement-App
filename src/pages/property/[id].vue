@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import {onMounted, ref, Ref, watch} from "vue";
-import {mdiAlert, mdiContentSave, mdiHomeCityOutline, mdiMapMarkerOutline, mdiPencil} from "@mdi/js";
+import {computed, onMounted, ref, Ref, watch} from "vue";
+import {mdiAlert, mdiContentSave, mdiHomeCityOutline, mdiMapMarkerOutline, mdiPencil, mdiPlayBoxOutline} from "@mdi/js";
 import MyApiService from "@/services/MyApiService";
 import IMunicipality from "@/interfaces/api/IMunicipality";
 import IProperty from "@/interfaces/api/IProperty";
@@ -123,6 +123,15 @@ const save = async () => {
   }
 }
 
+/**
+ * Pre-fill the new-case form with this property, per §4 of the CRUD standard —
+ * pass parent context through query params rather than building an inline
+ * creation UI on this page.
+ */
+const openCaseTo = computed((): string =>
+  '/case/new?propertyId=' + (property.value?._id ?? '') + '&municipalityId=' + (property.value?.municipalityId ?? '')
+)
+
 const geocodeColor = (status: string): string => {
   if (status === 'ok') {
     return 'success'
@@ -137,6 +146,10 @@ const geocodeColor = (status: string): string => {
 <template>
   <page-toolbar :title="title" back-to="/property">
     <template v-if="!ui.loading && !ui.loadingError.error && userStore.user?.hasRole(constants.ROLE_OFFICER)">
+      <v-btn color="primary" :to="openCaseTo" v-if="property && !ui.editing && !ui.saving">
+        <v-icon>{{ mdiPlayBoxOutline }}</v-icon>
+        Open Case
+      </v-btn>
       <v-btn @click="edit" v-if="!ui.editing && !ui.saving">
         <v-icon>{{ mdiPencil }}</v-icon>
         Edit

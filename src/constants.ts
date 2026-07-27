@@ -1,3 +1,5 @@
+import {differenceInCalendarDays, format, isValid, parseISO} from "date-fns";
+
 export const VUE_APP_CODE_ENFORCEMENT_API_URL = import.meta.env.VUE_APP_CODE_ENFORCEMENT_API_URL ?? ''
 export const VUE_APP_CODE_ENFORCEMENT_API_URL_PARAMS = import.meta.env.VUE_APP_CODE_ENFORCEMENT_API_URL_PARAMS ?? ''
 export const VUE_APP_CODE_ENFORCEMENT_API_CLIENT_ID = import.meta.env.VUE_APP_CODE_ENFORCEMENT_API_CLIENT_ID ?? ''
@@ -64,6 +66,22 @@ export interface IChoice {
   title: string
 }
 
+/**
+ * Workflow events, for labelling the case action menu. Which of these are
+ * actually available on a given case comes from `GET /case/{id}/events` — the
+ * API filters this list through the FSM's own guards, so the app never
+ * duplicates the transition table.
+ */
+export const CASE_EVENTS: IChoice[] = [
+  {value: 'triage', title: 'Triage'},
+  {value: 'inspect', title: 'Record Inspection'},
+  {value: 'issueNotice', title: 'Issue Notice'},
+  {value: 'issueWarning', title: 'Issue Warning'},
+  {value: 'issueViolation', title: 'Issue Violation'},
+  {value: 'close', title: 'Close Case'},
+  {value: 'reopen', title: 'Reopen Case'},
+]
+
 export const CASE_STATUSES: IChoice[] = [
   {value: 'new', title: 'New'},
   {value: 'triage', title: 'Triage'},
@@ -123,12 +141,63 @@ export const GEOCODE_STATUSES: IChoice[] = [
   {value: 'failed', title: 'Failed'},
 ]
 
+/** Timeline entry types: the letter types plus the non-letter touchpoints. */
+export const CASE_ACTION_TYPES: IChoice[] = [
+  ...LETTER_TYPES,
+  {value: 'inspection', title: 'Inspection'},
+  {value: 'noteAdded', title: 'Note Added'},
+  {value: 'reinspectionScheduled', title: 'Reinspection Scheduled'},
+]
+
 /** The title for a stored value, falling back to the raw value when unknown. */
 export const labelFor = (choices: IChoice[], value: string | null | undefined): string => {
   if (!value) {
     return ''
   }
   return choices.find(choice => choice.value === value)?.title ?? value
+}
+
+/* ---------------------------------------------------------------------------
+ * Dates
+ *
+ * The API serializes every date as an ISO-8601 string (PHP's DateTimeImmutable
+ * ->format('c')), and nullable dates come back as null. These wrap the parsing
+ * and the null/blank case once so pages never format inline.
+ * ------------------------------------------------------------------------- */
+
+const parseApiDate = (value: string | null | undefined): Date | null => {
+  if (!value) {
+    return null
+  }
+  const parsed = parseISO(value)
+  return isValid(parsed) ? parsed : null
+}
+
+export const formatDate = (value: string | null | undefined, fallback: string = '—'): string => {
+  const parsed = parseApiDate(value)
+  return parsed ? format(parsed, 'MMM d, yyyy') : fallback
+}
+
+export const formatDateTime = (value: string | null | undefined, fallback: string = '—'): string => {
+  const parsed = parseApiDate(value)
+  return parsed ? format(parsed, 'MMM d, yyyy h:mm aaa') : fallback
+}
+
+export const formatCurrency = (value: number | null | undefined): string =>
+  new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(value ?? 0)
+
+/**
+ * Whole days a cure-period deadline is past, or null when it is not a date or
+ * has not passed. Drives the "reinspection due" treatment on case lists and
+ * the officer dashboard.
+ */
+export const daysOverdue = (dueAt: string | null | undefined): number | null => {
+  const parsed = parseApiDate(dueAt)
+  if (!parsed) {
+    return null
+  }
+  const days = differenceInCalendarDays(new Date(), parsed)
+  return days > 0 ? days : null
 }
 
 export const waitUntil = ( condition: ()=>boolean ) => {

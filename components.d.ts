@@ -11,7 +11,9 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    MunicipalityFilter: typeof import('./src/components/municipality-filter.vue')['default']
     PageToolbar: typeof import('./src/components/page-toolbar.vue')['default']
+    PublicMunicipalityHeader: typeof import('./src/components/public-municipality-header.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }

@@ -9,5 +9,11 @@ declare module 'vue-router' {
   interface RouteMeta {
     requiresAuth?: boolean
     requiredRoles?: string[]
+    /**
+     * Layout file under src/layouts to wrap the page in. Defaults to 'default'
+     * (the signed-in app shell); the unauthenticated public pages set 'public'.
+     * `false` renders the page with no layout at all.
+     */
+    layout?: string | false
   }
 }

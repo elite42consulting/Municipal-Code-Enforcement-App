@@ -63,3 +63,12 @@ export interface ICaseDashboard {
   reinspectionDue: ICodeCase[]
   active: ICodeCase[]
 }
+
+/**
+ * Response shape of GET /case/{id}/events — the workflow events the current
+ * actor may dispatch on this case right now, already filtered through the
+ * FSM's transition table and its officer guard on the server.
+ */
+export interface ICaseEvents {
+  events: string[]
+}

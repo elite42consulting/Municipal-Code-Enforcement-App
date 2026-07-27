@@ -1,4 +1,14 @@
-import {mdiAccount, mdiCityVariantOutline, mdiGauge, mdiHomeCityOutline} from "@mdi/js"
+import {
+  mdiAccount,
+  mdiCashMultiple,
+  mdiChartBox,
+  mdiCityVariantOutline,
+  mdiClipboardTextOutline,
+  mdiFileDocumentMultipleOutline,
+  mdiGauge,
+  mdiHomeCityOutline,
+  mdiShieldSearch
+} from "@mdi/js"
 
 export interface INavigation {
   name:string,
@@ -16,8 +26,8 @@ export interface INavigation {
  * the user satisfies its meta.requiredRoles. Keep the list flat for the same
  * reason — a group parent with no route of its own is never shown.
  *
- * Complaints, Cases and Fines join this list as their screens land; see
- * docs/ui-implementation-plan.md.
+ * The unauthenticated /public/* pages are deliberately absent: they are linked
+ * from each town's own website, not navigated to from inside the app.
  */
 const navigationItems:INavigation[] = [
   {
@@ -30,10 +40,46 @@ const navigationItems:INavigation[] = [
     children:[]
   },
   {
+    name:'/complaint/',
+    path:'/complaint',
+    text:'Complaints',
+    mdiIcon:mdiClipboardTextOutline,
+    params:{},
+    query:{},
+    children:[]
+  },
+  {
+    name:'/case/',
+    path:'/case',
+    text:'Cases',
+    mdiIcon:mdiFileDocumentMultipleOutline,
+    params:{},
+    query:{},
+    children:[]
+  },
+  {
+    name:'/fine/',
+    path:'/fine',
+    text:'Fines',
+    mdiIcon:mdiCashMultiple,
+    params:{},
+    query:{},
+    children:[]
+  },
+  {
     name:'/property/',
     path:'/property',
     text:'Properties',
     mdiIcon:mdiHomeCityOutline,
+    params:{},
+    query:{},
+    children:[]
+  },
+  {
+    name:'/report/monthly',
+    path:'/report/monthly',
+    text:'Reports',
+    mdiIcon:mdiChartBox,
     params:{},
     query:{},
     children:[]
@@ -52,6 +98,15 @@ const navigationItems:INavigation[] = [
     path:'/user',
     text:'Users',
     mdiIcon:mdiAccount,
+    params:{},
+    query:{},
+    children:[]
+  },
+  {
+    name:'/audit-log/',
+    path:'/audit-log',
+    text:'Audit Log',
+    mdiIcon:mdiShieldSearch,
     params:{},
     query:{},
     children:[]
